@@ -32,6 +32,7 @@ try:
         
         # Print the server's response after decoding bytes back to string
         print(modifiedMessage.decode())
+      
         
         # Print the server's address information
         print(serverAddress)

@@ -21,15 +21,30 @@ def find_prime_factors(num):
         return None
     
     # Try to find prime factors
-    for i in range(2, int(math.sqrt(num)) + 1):
+    max_iterations = int(math.sqrt(num)) + 1
+    progress_interval = max(1, max_iterations // 100)  # Update every 1%
+    
+    print(f"\nSearching for prime factors up to {max_iterations:,}...")
+    print("Progress: ", end="", flush=True)
+    
+    for i in range(2, max_iterations):
+        # Show progress every 1%
+        if i % progress_interval == 0:
+            percentage = (i / max_iterations) * 100
+            print(f"\rProgress: {percentage:.1f}% (checking {i:,})", end="", flush=True)
+        
         if num % i == 0:
             factor1 = i
             factor2 = num // i
             
             # Check if both factors are prime
+            print(f"\rProgress: 100.0% - Found potential factors!        ")
+            print(f"Verifying if {factor1:,} and {factor2:,} are both prime...")
+            
             if is_prime(factor1) and is_prime(factor2):
                 return (factor1, factor2)
     
+    print(f"\rProgress: 100.0% - Complete                    ")
     return None
 
 # Input the number
